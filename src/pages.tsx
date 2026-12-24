@@ -49,7 +49,7 @@ export function Home() {
           <div className="hero-board">
             <BoardCompare eager />
             <p className="note">
-              A brake safety board for NTU's electric race car, designed with Tan Zi Bo. Drag to compare the design with the real thing.
+              A brake safety board for NTU's electric race car. Drag to compare the design with the real thing.
             </p>
           </div>
         </div>
