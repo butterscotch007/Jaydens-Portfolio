@@ -298,6 +298,7 @@ export const projects: Project[] = [
 ]
 
 export const smallBuilds: Photo[] = [
+  { id: "planetary-gear", alt: "A red 3D printed planetary gear set, with three gears turning inside a toothed ring", caption: "3D printed planetary gear" },
   { id: "converter", alt: "Perfboard with a chip, coloured wires and four red LEDs on a cutting mat", caption: "Binary-decimal converter" },
   { id: "drill", alt: "A small handheld drill made from a motor and battery pack", caption: "DIY mini drill" },
   { id: "buckle", alt: "A black 3D printed hook buckle on a webbing strap", caption: "3D printed buckle" },

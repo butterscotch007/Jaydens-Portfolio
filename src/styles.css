@@ -120,7 +120,7 @@
 .small-heading { margin-top: clamp(4rem, 8vw, 7rem); }
 .small-builds { display: flex; flex-wrap: wrap; gap: 2rem clamp(1.5rem, 3vw, 3rem); margin-top: 1.8rem; }
 .small-builds li { width: 220px; display: grid; gap: 0.8rem; font-weight: 600; }
-.small-builds img { width: 100%; border-radius: 3px; box-shadow: var(--shadow); }
+.small-builds img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 33% 50%; border-radius: 3px; box-shadow: var(--shadow); }
 
 /* Paper surfaces */
 .paper { background: var(--paper); color: var(--ink); }

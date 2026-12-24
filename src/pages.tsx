@@ -59,7 +59,7 @@ export function Home() {
         <div className="entries">
           {projects.map((p) => <Entry key={p.slug} project={p} />)}
         </div>
-        <h2 className="small-heading">Smaller builds</h2>
+        <h2 className="small-heading">Mini builds</h2>
         <ul className="small-builds">
           {smallBuilds.map((b) => (
             <li key={b.id}><Picture id={b.id} alt={b.alt} /><span>{b.caption}</span></li>
