@@ -5,6 +5,7 @@ import { ControllerModel } from "@/components/ControllerModel"
 import ElectricBorder from "@/components/ElectricBorder"
 import { Lens } from "@/components/lens"
 import { photoSize, Picture } from "@/components/Picture"
+import { ReactionGame } from "@/components/ReactionGame"
 import { about, linkedin, projects, smallBuilds, type Photo, type Project } from "@/data/projects"
 
 function useTitle(title: string) {
@@ -129,6 +130,7 @@ export function ProjectPage() {
             {s.text && <div className="prose">{s.text.map((t) => <p key={t}>{t}</p>)}</div>}
             {s.feature === "boards" && <div className="mat-panel"><BoardCompare /></div>}
             {s.feature === "controller" && <ControllerModel />}
+            {s.feature === "game" && <ReactionGame />}
             {s.feature === "arc" && (
               <figure className="mat-panel arc-panel">
                 <ElectricBorder color="#a78bfa" borderRadius={4} speed={0.7}>

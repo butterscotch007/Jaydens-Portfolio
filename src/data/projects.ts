@@ -11,8 +11,8 @@ export type Section = {
   photos?: Photo[]
   /** Shows the photos side by side in three equal columns. */
   thirds?: boolean
-  /** "boards" adds the render/photo slider, "arc" the electric frame, "controller" the 3D model. */
-  feature?: "boards" | "arc" | "controller"
+  /** "boards" adds the render/photo slider, "arc" the electric frame, "controller" the 3D model, "game" the reaction game. */
+  feature?: "boards" | "arc" | "controller" | "game"
 }
 
 export type Project = {
@@ -172,6 +172,11 @@ export const projects: Project[] = [
     context: "First-year project, NTU EEE garage",
     cover: { id: "reaction-08", alt: "Three students fitting parts to the game's pipe frame in the EEE garage" },
     sections: [
+      {
+        heading: "Play it",
+        text: ["Eight sticks hang from a pipe above your head and drop one at a time, in a random order. Catch each one before it hits the floor."],
+        feature: "game",
+      },
       {
         heading: "From rough sketch to CAD",
         text: [
