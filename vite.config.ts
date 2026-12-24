@@ -4,7 +4,8 @@ import { fileURLToPath } from "node:url"
 import tailwindcss from "@tailwindcss/vite"
 import react from "@vitejs/plugin-react"
 import { defineConfig, type Plugin } from "vite"
-import { projects } from "./src/data/projects"
+import sizes from "./src/data/photos.json"
+import { projects, smallBuilds } from "./src/data/projects"
 
 const escape = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;")
@@ -15,6 +16,17 @@ function projectPages(): Plugin {
   return {
     name: "project-pages",
     apply: "build",
+    buildStart() {
+      const photos = [
+        ...smallBuilds,
+        ...projects.flatMap((p) => [p.cover, ...p.sections.flatMap((s) => s.photos ?? [])]),
+      ]
+      const missing = photos.filter((p) => !(p.id in sizes)).map((p) => `"${p.id}"`)
+      if (missing.length)
+        throw new Error(
+          `projects.ts uses photos that don't exist: ${missing.join(", ")}. Check the spelling, or run "npm run photos".`,
+        )
+    },
     configResolved(config) {
       dist = resolve(config.root, config.build.outDir) + "/"
     },

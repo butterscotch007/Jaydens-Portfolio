@@ -1,6 +1,6 @@
 /**
- * All project text lives here. To add a photo, put it in src/photos, add its
- * width and height to photos.json, and use its file name (without .webp) below.
+ * All project text lives here. README.md explains how to add projects and photos.
+ * A photo's id is its file name in src/photos, without ".webp".
  */
 export type Photo = { id: string; alt: string; caption?: string }
 

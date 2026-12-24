@@ -96,6 +96,7 @@
 /* Projects, laid out on the mat */
 .projects { padding-bottom: clamp(4rem, 9vw, 8rem); scroll-margin-top: 2rem; }
 .entries { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: clamp(1.5rem, 3vw, 3rem); row-gap: clamp(3rem, 6vw, 5.5rem); margin-top: clamp(1.8rem, 3vw, 2.6rem); align-items: end; }
+.entry { grid-column: span 4; }
 .entry a { display: grid; gap: 1.1rem; }
 .entry img { width: 100%; border-radius: 3px; box-shadow: var(--shadow); transition: translate 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s; }
 .entry a:hover img { translate: 0 -6px; box-shadow: 0 2px 4px rgb(2 24 21 / 0.35), 0 24px 36px -10px rgb(2 24 21 / 0.65); }

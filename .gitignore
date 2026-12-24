@@ -1,3 +1,6 @@
 node_modules
 dist
 *.local
+
+# Full-size photos stay on this computer: they are large and can contain location data.
+originals/
