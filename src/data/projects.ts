@@ -150,7 +150,16 @@ export const projects: Project[] = [
         ],
         photos: [
           { id: "btc-04", alt: "Inside the white case: two gimbals, a blue charging board over the ESP32-S3, a blue battery and hand-soldered wiring", caption: "Everything wired up inside the top half" },
-          { id: "btc-05", alt: "Two gimbals and a small Seeed Studio board screwed to a black 3D printed frame", caption: "An open frame with the gimbals and a Seeed Studio XIAO ESP32-C3" },
+        ],
+      },
+      {
+        heading: "In the works: a pocket-size version",
+        text: [
+          "I'm now designing a smaller controller that fits in a pocket. It uses smaller gimbals, and its unusual shape is a bit like an old N64 controller.",
+          "It runs on a Seeed Studio XIAO ESP32-C3, which has a battery charger built in. That means a small LiPo pouch battery can be wired straight to the board and charged through the same USB-C port, with no separate charging module.",
+        ],
+        photos: [
+          { id: "btc-05", alt: "Two small gimbals and a Seeed Studio XIAO board screwed to a black 3D printed frame with a central grip", caption: "The new frame, with its smaller gimbals and the XIAO in the middle" },
         ],
       },
     ],
