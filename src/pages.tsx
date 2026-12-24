@@ -1,6 +1,7 @@
 import { useEffect, type CSSProperties } from "react"
 import { Link, useParams } from "react-router"
 import { BoardCompare } from "@/components/BoardCompare"
+import { ControllerModel } from "@/components/ControllerModel"
 import ElectricBorder from "@/components/ElectricBorder"
 import { Lens } from "@/components/lens"
 import { photoSize, Picture } from "@/components/Picture"
@@ -80,14 +81,14 @@ export function Home() {
 }
 
 /** Photos keep their shape: each row's columns are weighted by aspect ratio so heights line up. */
-function PhotoRows({ photos }: { photos: Photo[] }) {
+function PhotoRows({ photos, thirds }: { photos: Photo[]; thirds?: boolean }) {
   return (
-    <div className="photo-rows">
+    <div className={thirds ? "photo-rows photo-thirds" : "photo-rows"}>
       {photos.map((p) => {
         const [w, h] = photoSize(p.id)
         const image = <Picture id={p.id} alt={p.alt} />
         return (
-          <figure key={p.id} style={{ "--ratio": w / h, "--max": `${w * 1.25}px` } as CSSProperties}>
+          <figure key={p.id} className={p.wide ? "photo-wide" : undefined} style={{ "--ratio": w / h, "--max": `${w * 1.25}px` } as CSSProperties}>
             {p.id === "tsac-render" ? (
               <Lens zoomFactor={1.9} lensSize={190} ariaLabel="Board render, hover to magnify">{image}</Lens>
             ) : image}
@@ -127,6 +128,7 @@ export function ProjectPage() {
             <h2>{s.heading}</h2>
             {s.text && <div className="prose">{s.text.map((t) => <p key={t}>{t}</p>)}</div>}
             {s.feature === "boards" && <div className="mat-panel"><BoardCompare /></div>}
+            {s.feature === "controller" && <ControllerModel />}
             {s.feature === "arc" && (
               <figure className="mat-panel arc-panel">
                 <ElectricBorder color="#a78bfa" borderRadius={4} speed={0.7}>
@@ -135,7 +137,7 @@ export function ProjectPage() {
                 <figcaption>An arc jumping from the coil to a wire above it</figcaption>
               </figure>
             )}
-            {s.photos && <PhotoRows photos={s.photos} />}
+            {s.photos && <PhotoRows photos={s.photos} thirds={s.thirds} />}
           </section>
         ))}
       </div>

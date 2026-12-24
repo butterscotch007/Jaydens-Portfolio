@@ -12,6 +12,10 @@ Built with React and Vite. All the text is in `src/data/projects.ts`.
 3. Run `npm run photos`. It makes smaller web copies in `src/photos` and removes
    location data from them.
 
+To prepare one folder only, name it: `npm run photos -- "robot-arm"`. CAD files
+(STEP, STL) in these folders are ignored, and so is `Renders for Slide Deck`,
+because some of those renders show people's phone numbers.
+
 Photos in `originals` never leave your computer, so keep your own backup of them.
 
 To replace a photo that is already on the site, give the new one the same name.
@@ -56,7 +60,13 @@ Projects appear on the home page in the same order as in the file.
 The live site updates about a minute after the push. If something is wrong, the
 publish fails and the old version stays up.
 
+## The 3D controller
+
+`src/models/controller-case.glb` is the case, converted from the STEP files. The
+other parts are drawn in `src/controller/model.ts`, and their names and
+descriptions are in `src/controller/parts.ts`.
+
 ## Credits
 
 The magnifier is Magic UI's Lens and the electric frame is React Bits'
-ElectricBorder.
+ElectricBorder. The 3D view uses three.js.

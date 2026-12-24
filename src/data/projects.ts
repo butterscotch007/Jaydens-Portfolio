@@ -2,14 +2,17 @@
  * All project text lives here. README.md explains how to add projects and photos.
  * A photo's id is its file name in src/photos, without ".webp".
  */
-export type Photo = { id: string; alt: string; caption?: string }
+/** "wide" gives a photo the full width of the page. */
+export type Photo = { id: string; alt: string; caption?: string; wide?: boolean }
 
 export type Section = {
   heading: string
   text?: string[]
   photos?: Photo[]
-  /** "boards" adds the render/photo slider, "arc" the electric frame. */
-  feature?: "boards" | "arc"
+  /** Shows the photos side by side in three equal columns. */
+  thirds?: boolean
+  /** "boards" adds the render/photo slider, "arc" the electric frame, "controller" the 3D model. */
+  feature?: "boards" | "arc" | "controller"
 }
 
 export type Project = {
@@ -29,8 +32,8 @@ export const projects: Project[] = [
       "Low-voltage electronics and hands-on fabrication for NTU's electric Formula Student race car.",
     context: "Junior engineer, Low Voltage Subsystem, 2026 electrical team",
     cover: {
-      id: "nvf-chassis",
-      alt: "The race car's bare steel tube chassis on slick tyres in the workshop",
+      id: "car-top-view",
+      alt: "The finished NVF-3 race car, number 89, with black carbon fibre panels and a red steel frame",
     },
     sections: [
       {
@@ -59,6 +62,7 @@ export const projects: Project[] = [
           "Getting from CAD to track-ready hardware takes a lot of fabrication. My work went beyond the Low Voltage Subsystem into the physical build, where I picked up practical skills in composites, structural welding and high-voltage systems.",
         ],
         photos: [
+          { id: "nvf-chassis", alt: "The race car's bare steel tube chassis on slick tyres in the workshop", caption: "The bare chassis on its wheels", wide: true },
           { id: "nvf-01", alt: "A welder in a mask and blue overalls joining tubes on the chassis, with bright sparks", caption: "Welding mounting brackets" },
           { id: "nvf-02", alt: "Gloved hands smoothing a sheet of woven carbon fibre", caption: "Laying carbon fibre" },
           { id: "nvf-04", alt: "Tracing a template onto a dark sheet on a workbench", caption: "Tracing out the floor plate to be cut" },
@@ -67,6 +71,86 @@ export const projects: Project[] = [
           { id: "nvf-07", alt: "Orange high-voltage connectors and bundled wires inside a black housing", caption: "Connectors and wiring inside a housing" },
           { id: "nvf-09", alt: "Wheel hubs, brake discs and driveshafts laid out in rows on a green mat", caption: "Hubs, discs and driveshafts laid out" },
           { id: "nvf-06", alt: "One person sitting in the bare chassis while another gives a thumbs up", caption: "Test fitting the seat position" },
+        ],
+      },
+      {
+        heading: "Three generations of cars",
+        text: [
+          "NVF-3 is the team's third car. We named it ChiTu (赤兔). It builds on what our seniors passed down: they pushed the limits, found what failed and came up with solutions.",
+        ],
+        thirds: true,
+        photos: [
+          { id: "nvf-1-chassis", alt: "Render of a black tubular steel chassis with a low roll hoop", caption: "NVF-1" },
+          { id: "nvf-2-chassis", alt: "Render of a blue tubular steel chassis with a taller, pointed roll hoop", caption: "NVF-2" },
+          { id: "nvf-3-chassis", alt: "Render of a red tubular steel chassis with a tall, pointed roll hoop", caption: "NVF-3, ChiTu" },
+        ],
+      },
+      {
+        heading: "The road to FSEC 2026",
+        text: [
+          "Formula Student Electric China (FSEC) was the goal for NVF-3. I spent most of my time cleaning up the car's wiring, and I'm very proud of how it turned out.",
+          "The months before were a rollercoaster. There were minor setbacks with a supplier, and a major one with the driver: I crashed the car during testing. Even flying our crate out of Singapore was a headache.",
+        ],
+        photos: [
+          { id: "fsec", alt: "Jayden smiling up from beside the bare chassis, with its motor controller, orange cables and wiring in view", caption: "Working on the wiring" },
+          { id: "fsec-01", alt: "The red car seen head-on at night with a driver on board and a green light glowing on its roll hoop", caption: "Testing the car at night" },
+          { id: "fsec-02", alt: "Jayden and a teammate in high-visibility vests looking at a laptop outdoors at night", caption: "On the laptop between runs" },
+          { id: "fsec-05", alt: "A selfie of Jayden with teammates gathered around the car at night", caption: "With the team at a night testing session" },
+        ],
+      },
+      {
+        heading: "Racing in China",
+        text: [
+          "FSEC ran from 16 to 21 November 2026 in Hefei. NVF-3 passed all 12 technical inspections and raced in every dynamic event, both firsts for the team. Our overall score was 57.1% higher than at FSEC 2024.",
+          "I also got to be one of the drivers. And the wiring got noticed: students from other teams and the competition judges complimented how neat the harness was.",
+          "It wasn't a perfect run. Electrical reliability problems ended our Endurance event early, so that is the first thing to fix.",
+        ],
+        photos: [
+          { id: "fsec-07", alt: "Jayden in a pink vest holding a printed NTU document while an official checks a clipboard beside him", caption: "Going through our documents with an official" },
+          { id: "fsec-06", alt: "The car on track with a helmeted driver at the wheel", caption: "NVF-3 on the move at FSEC" },
+          { id: "fsec-03", alt: "Two drivers in black race suits and white balaclavas posing for the camera", caption: "Suited up to drive" },
+        ],
+      },
+      {
+        heading: "Next: NVF-3.5",
+        text: [
+          "We are now upgrading the car to NVF-3.5. It keeps the NVF-3 chassis, moves the low-voltage system from 12 V to 24 V and adds an aero package. We plan to race it at Formula Student UK, at Silverstone, in July 2027.",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "drone-controller",
+    title: "Drone Controller",
+    summary: "A handheld controller with two radio modes: Bluetooth and ESP-NOW.",
+    cover: { id: "btc-01", alt: "The finished red controller from above, with two metal sticks, two shoulder buttons and two toggle switches" },
+    sections: [
+      {
+        heading: "Take it apart",
+        text: [
+          "I wanted a proper controller for playing a drone simulator, but the ones in shops cost quite a lot. So I designed and built my own.",
+          "It works in two ways. Bluetooth connects it wirelessly for the simulator, and ESP-NOW sends the controls straight to another ESP32 board without needing a Wi-Fi network.",
+        ],
+        feature: "controller",
+      },
+      {
+        heading: "Designing the case",
+        text: [
+          "The case is in two halves, drawn in Onshape and 3D printed. The top half carries everything: holes for both gimbals, cut-outs for the shoulder buttons and USB-C ports, and a printed cradle for the battery.",
+        ],
+        photos: [
+          { id: "btc-03", alt: "CAD model of the case in blue and grey, with two round gimbal holes and square button cut-outs", caption: "The case in Onshape" },
+          { id: "bt-02", alt: "A white version of the controller resting on an open hand, showing its shoulder buttons and USB-C ports", caption: "The white version, from the USB-C side" },
+        ],
+      },
+      {
+        heading: "Fitting the electronics",
+        text: [
+          "An ESP32-S3 sits in the middle and reads both gimbals and the shoulder buttons. A single 18650 cell powers it through a 3.3 V regulator, and the charging module lets it recharge over USB-C.",
+        ],
+        photos: [
+          { id: "btc-04", alt: "Inside the white case: two gimbals, a blue charging board over the ESP32-S3, a blue battery and hand-soldered wiring", caption: "Everything wired up inside the top half" },
+          { id: "btc-05", alt: "Two gimbals and a small Seeed Studio board screwed to a black 3D printed frame", caption: "An open frame with the gimbals and a Seeed Studio XIAO ESP32-C3" },
         ],
       },
     ],

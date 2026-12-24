@@ -1,11 +1,12 @@
 /**
  * npm run photos
+ * npm run photos -- "Folder name"   (only pictures inside that folder)
  * Turns every picture in originals/ into a web-ready src/photos/<name>.webp and
  * records its size in src/data/photos.json. Originals are never changed.
  * Location and camera details are removed from the web copies.
  */
 import { readdir, readFile, stat, writeFile } from "node:fs/promises"
-import { basename, extname, join } from "node:path"
+import { basename, dirname, extname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 import sharp from "sharp"
 
@@ -16,9 +17,17 @@ const readable = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".tif", ".t
 const locked = new Set(["bspd-render", "bspd-built"])
 
 const sizes = JSON.parse(await readFile(sizesFile, "utf8"))
+const only = process.argv[2]?.toLowerCase()
+// CAD files can sit beside the pictures; they are not photos.
+const ignored = new Set([".step", ".stp", ".stl"])
+// Some of the team's renders show people's phone numbers, so this folder is never converted.
+const kept = new Set(["renders for slide deck"])
 const files = (await readdir(join(root, "originals"), { recursive: true, withFileTypes: true }))
   .filter((f) => f.isFile() && !f.name.startsWith(".") && !["Thumbs.db", "desktop.ini"].includes(f.name))
   .map((f) => join(f.parentPath, f.name))
+  .filter((f) => !ignored.has(extname(f).toLowerCase()))
+  .filter((f) => !dirname(f).toLowerCase().split(/[\\/]/).some((folder) => kept.has(folder)))
+  .filter((f) => !only || dirname(f).slice(root.length).toLowerCase().split(/[\\/]/).includes(only))
 
 const problems = []
 const seen = new Map()
